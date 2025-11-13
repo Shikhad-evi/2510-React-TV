@@ -1,6 +1,21 @@
-import "./shows.css";
 
-/** A navbar that allows users to choose between a list of shows */
-export default function ShowSelection() {
-  return <nav className="shows"></nav>;
+export function ShowSelection({ shows, setSelectedShow }) {
+  const handleShowClick = (show) => {
+    setSelectedShow(show);
+  };
+
+  return (
+    <nav className="show-selection">
+      {shows.map(show => (
+        <a
+          key={show.id}
+          className="show"
+          onClick={() => handleShowClick(show)}
+          style={{ cursor: 'pointer' }}
+        >
+          {show.name}
+        </a>
+      ))}
+    </nav>
+  );
 }
